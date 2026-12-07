@@ -1,4 +1,4 @@
-console.log("welcome to js class")
+// console.log("welcome to js class")
 
 
 // let username = 
@@ -15,7 +15,7 @@ console.log("welcome to js class")
 // (&& || )
 
 // let username = "mahes"
-let password =  "12345"
+// let password =  "12345"
 
 
 // += , -= 
@@ -59,8 +59,8 @@ let password =  "12345"
 // }
 
 
-let a = "20"
-let b = 20
+// let a = "20"
+// let b = 20
 
 
 // function fun1(parameters){
