@@ -1,90 +1,106 @@
-// console.log("welcome to js class")
+// DOM = Documnet Object Model 
 
 
-// let username = 
+// console.log(document.getElementById("click").innerText );
+// console.log(document.getElementById("click").innerHTML );
 
 
-// console.log(b-=1);
-
-
-// console.log(typeof(username));
-
-
-// console.log(a%b);
-// == , != , ===, !== , <= , >=  , < , >
-// (&& || )
-
-// let username = "mahes"
-// let password =  "12345"
-
-
-// += , -= 
-
-
-// if(username == "mahes" && password=="12345"){
-// alert("login successful");
+// function clickme(){
+    // alert("hi")
+    // document.getElementById("click").innerText="harshini"
+    // document.getElementsByTagName("button")[3].innerText="harshini"
 // }
-// else{
-// alert("login failed");
+
+// function lighttheme(){
+//     document.body.style.backgroundColor = "white"
+//     document.getElementById("para").style.color = "black"
+// }
+
+// function darktheme(){
+//     document.body.style.backgroundColor = "black"
+//     document.getElementById("para").style.color = "white"
 
 // }
 
 
-// let grade = 50
-// if(grade >= 90){
-//     alert("Your grade is A")
-// }
-// else if(grade >= 80 && grade < 90){
-//     alert("Your grade is B")
+// JSON = Javascript object notation 
 
-// }
+let products = [
+     {id:1,name:"samsung 1",price:90900,image:"./images/samsung.png"},
+     {id:2,name:"samsung 2",price:80900,image:"./images/samsung.png"},
+     {id:3,name:"samsung 3",price:70900,image:"./images/samsung.png"},
+     {id:3,name:"samsung 3",price:70900,image:"./images/samsung.png"},
+     {id:3,name:"samsung 3",price:70900,image:"./images/samsung.png"},
+     {id:3,name:"samsung 3",price:70900,image:"./images/samsung.png"},
+     {id:3,name:"samsung 3",price:70900,image:"./images/samsung.png"},
+     {id:3,name:"samsung 3",price:70900,image:"./images/samsung.png"}, 
 
-// else if(grade >= 70 && grade <= 80){
-//     alert("Your grade is c")
-
-// }
-// else{
-//     alert("Fail")
-
-// }
+]
 
 
 
-// for(i=1;i<=5;i++){
-//     let row=""
-//   for(j=i;j<=5;j++){
-//     row+="*"
-//   }
-//   console.log(row);
-// }
 
 
-// let a = "20"
-// let b = 20
+function signupFun(e){
+    e.preventDefault()
+    let username = document.getElementById("username").value
+    let useremail = document.getElementById("useremail").value
+    let userpass = document.getElementById("userpass").value
+    console.log(username ," " ,useremail ," " , " ",userpass);
 
 
-// function fun1(parameters){
-// function fun1(mark2,mark,mark3){
-//     let b = 30
-//     console.log("function is running",b,mark,mark2 ,mark3);
-// }
-// fun1(50,70,100)
-// fun1(arguments = value)
-
-
-// function fun1(){
-//     let username = "harshini"
-//     fun2(username)
-// }
-// fun1()
-
-// function fun2(){
-//     let academy = "ilife"
-//     alert(academy)
-// }
+    localStorage.setItem("user",username)
+    localStorage.setItem("email",useremail)
+    localStorage.setItem("password",userpass)
     
 
+    window.location.href = "../index.html"
+}
 
 
 
+function loginFun(e){
+    e.preventDefault()
 
+    let useremail = document.getElementById("useremail").value
+    let password = document.getElementById("password").value
+
+    let registeredEmail = localStorage.getItem("email")
+    let registeredPass = localStorage.getItem("password")
+
+    if(useremail == registeredEmail && password == registeredPass ){
+         window.location.href = "./assets/about.html"
+    }
+    else{
+        alert("invalid data")
+    }
+
+}
+
+
+function showData(){
+    let data = ""
+    products.map((value)=>(
+        data += `
+         <div class="col-lg-4">
+            <div class="card">
+            <img src="${value.image}" height="200px" width="100%" alt="">
+                <div class="card-body">
+                    <span>name :${value.name} </span>
+                    <span>price : ${value.price}</span>
+                </div>
+            </div>
+        </div>
+        `
+    ))
+
+    document.getElementById("showData").innerHTML = data
+}
+showData()
+
+// let data = "mahes"
+// console.log(data.toUpperCase());
+
+
+
+document.getElementById("spantag").innerText += "am"
